@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Roshen Villa Guest Info</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f2f2f2;
+  margin:0;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  max-width:500px;
+  margin:auto;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+  color:#2c3e50;
+}
+
+.wifi{
+  background:#e8f6ff;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+
+h3{
+  margin-bottom:10px;
+}
+
+/* Accordion Menu */
+.accordion {
+  background-color: #27ae60;
+  color: white;
+  cursor: pointer;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 16px;
+  border-radius: 8px;
+  margin-bottom:5px;
+  transition: 0.3s;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+}
+
+.accordion:hover {
+  background-color: #2ecc71;
+}
+
+.accordion:after {
+  content: '\f078'; /* FontAwesome down arrow */
+  font-family: "Font Awesome 6 Free"; 
+  font-weight: 900;
+}
+
+.active:after {
+  content: '\f077'; /* FontAwesome up arrow */
+}
+
+.panel {
+  padding: 0 15px;
+  display: none;
+  background-color: #f9f9f9;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom:10px;
+}
+
+.panel ul{
+  list-style:none;
+  padding-left:0;
+}
+
+.panel ul li{
+  padding:5px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Buttons */
+button.link-btn{
+  background:#27ae60;
+  color:white;
+  padding:10px 20px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  margin:5px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  font-size:16px;
+}
+
+a{
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Welcome to Roshen Villa</h1>
+
+<div class="wifi">
+<h3>📶 WiFi Access</h3>
+<p><b>Network:</b> VillaGuestWifi</p>
+<p><b>Password:</b> 12345678</p>
+</div>
+
+<h3>🍽 Menu</h3>
+
+<!-- Accordion Menu -->
+<button class="accordion">Rice & Curries</button>
+<div class="panel">
+<ul contenteditable="true">
+<li>Rice & Curry</li>
+<li>Seafood Curry</li>
+<li>Chicken Curry</li>
+<li>Vegetable Curry</li>
+</ul>
+</div>
+
+<button class="accordion">Snacks & Fast Food</button>
+<div class="panel">
+<ul contenteditable="true">
+<li>Chicken Kottu</li>
+<li>Grilled Fish</li>
+<li>Chicken Burger</li>
+<li>French Fries</li>
+</ul>
+</div>
+
+<button class="accordion">Drinks</button>
+<div class="panel">
+<ul contenteditable="true">
+<li>Fresh Fruit Juice</li>
+<li>Ceylon Tea</li>
+<li>Coffee</li>
+<li>Soft Drinks</li>
+</ul>
+</div>
+
+<p style="color:gray; font-size:12px;">*Click on each category to view and edit items*</p>
+
+<!-- Links -->
+<a href="https://facebook.com/yourpage">
+<button class="link-btn"><i class="fab fa-facebook"></i> Facebook</button>
+</a>
+
+<a href="https://maps.google.com">
+<button class="link-btn"><i class="fas fa-map-marker-alt"></i> Location</button>
+</a>
+
+</div>
+
+<script>
+// Accordion functionality
+var acc = document.getElementsByClassName("accordion");
+for(let i=0; i<acc.length; i++){
+  acc[i].addEventListener("click", function(){
+    this.classList.toggle("active");
+    var panel = this.nextElementSibling;
+    if(panel.style.display === "block"){
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
